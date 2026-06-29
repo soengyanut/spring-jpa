@@ -4,6 +4,7 @@ import co.istad.productapisimpledemo.dto.ProductResponse;
 import co.istad.productapisimpledemo.dto.UpdateProductRequest;
 import co.istad.productapisimpledemo.entity.Product;
 import co.istad.productapisimpledemo.mapper.ProductMapper;
+import co.istad.productapisimpledemo.repository.CategoryRepository;
 import co.istad.productapisimpledemo.repository.ProductRepository;
 import co.istad.productapisimpledemo.repository.ProductRepositoryOld;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,7 @@ public class ProductServiceImpl implements ProductService {
     //private final ProductRepositoryOld productRepositoryOld;
    private final ProductRepository productRepository;
    private final ProductMapper productMapper;
+    private final CategoryRepository categoryRepository;
 
     @Override
     public List<ProductResponse> findAllProducts() {
@@ -46,6 +48,9 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponse createProduct(ProductRequest request) {
         // create entity product from the request
         var product = productMapper.mapToProduct(request);
+        //check if category exists
+
+
         // set static userID
         product.setUserId(1);
       // insert the data to the table only need to

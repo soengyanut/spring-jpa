@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.nio.channels.FileLock;
+import java.util.HashSet;
+import java.util.Set;
 
 
 @AllArgsConstructor
@@ -23,6 +25,15 @@ public class Product {
 
     private Integer userId; // user that create the product !
    // private Integer categoryId;
+
+    @ManyToMany
+    @JoinTable(
+            name = "product-tags",
+            joinColumns = @JoinColumn(name = "product-id"),
+            inverseJoinColumns = @JoinColumn(name = "tag-id")
+    )
+
+    private Set<Tag> tags = new HashSet<>();
     @ManyToOne
     // determined foreign key
     @JoinColumn(name = "category_id")

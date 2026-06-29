@@ -22,6 +22,14 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryResponse createCategory(CategoryRequest request) {
         // map from request to entity
         Category category = categoryMapper.toEntity(request);
+        if (request.parentCategoryId()!=null){
+            var parentCategory = categoryRepository.findById(request.parentCategoryId()).orElseThrow(
+                    () -> new NoSuchElementException("Parent with category with id=" + request.parentCategoryId()+"doesn't exit!")
+            );
+
+            category.setParentCategory(parentCategory);
+
+        }
         // derived query
         if(categoryRepository.existsByName(request.name())){
             throw new ResourceAlreadyExistException("Category with name = "+request.name()+" already exists");
